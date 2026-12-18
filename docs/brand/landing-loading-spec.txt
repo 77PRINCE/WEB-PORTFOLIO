@@ -1,0 +1,94 @@
+================================================================================
+TECH WITH PRINCEWILL — LANDING / FIRST-VISIT UNVEIL SPECIFICATION
+Concept: Option 3 — Editorial Split-Curtain Reveal (First-Visit Only)
+Duration: <= 400ms (400ms total; skipped on repeat visits via sessionStorage)
+Asset Reference: logo.webp (224x224 transparent monogram, < 15 KB, 2x retina for 112px)
+================================================================================
+
+1. OVERVIEW
+--------------------------------------------------------------------------------
+This is a lightweight, first-visit-only entrance reveal upon entering the site
+for the first time in a browser session. It establishes editorial brand
+authority while protecting Core Web Vitals (LCP <= 2.0s, first load <= 500 KB).
+
+- Full-viewport overlay: 100vw x 100vh, fixed position, highest z-index.
+- Session gating: Check `sessionStorage.getItem("twp_unveiled")` in an inline
+  `<head>` script (setting a root attribute/class before first paint) so repeat
+  page loads and internal navigations skip the overlay with zero flash or delay.
+- Total sequence duration: <= 400ms (no percentage counter, no artificial wait).
+- Exit transition: Smooth split-curtain or vertical lift reveal into the site.
+- LCP rule: Underlying hero content and hero media remain rendered at
+  `opacity: 1` (never gated behind `opacity: 0`) so LCP is never delayed.
+- Accessibility: Honor `prefers-reduced-motion: reduce` (skip overlay
+  immediately) and mark the overlay `aria-hidden="true"`.
+
+2. COLOR PALETTE (FROM DESIGN SYSTEM — docs/design/color-palette.md)
+--------------------------------------------------------------------------------
+- Canvas / Background:     #151311 (Warm Obsidian)
+- Primary Heading Text:    #E8E1DD (On-Surface Warm Off-White)
+- Italic Accent Name:      #F26411 (Burnt Amber-Orange Accent)
+- Progress Bar Track:      #2C2927 (Surface Container High — subtle/minimal)
+- Progress Bar Fill:       #F26411 (Burnt Amber-Orange Accent)
+- Bottom-Left Handle Text: #A98A7E (Outline / Muted Text)
+
+3. VISUAL LAYOUT & ELEMENT HIERARCHY
+--------------------------------------------------------------------------------
+The layout is vertically and horizontally centered with generous negative space.
+
+[CENTER STACK — vertical flexbox, centered]
+  1. Brand Monogram:
+     - File: `logo.webp` (or inline SVG monogram; 224x224 WebP, < 15 KB, 2x retina)
+     - Sizing: 88px to 112px height (`width="112" height="112"` explicit attributes)
+     - Placement: Centered directly above the name with ~24px bottom margin.
+     - Attributes: `alt="Mukete Princewill Yome"`, `loading="eager"`, `decoding="async"`.
+
+  2. Primary Display Name:
+     - Text: `Mukete Princewill ` + *`Yome`*
+     - Font: Playfair (Didone Serif), 600 weight
+     - Sizing: 48px–56px desktop (`display-lg`), 32px mobile (`display-lg-mobile`)
+     - Styling:
+       - "Mukete Princewill" in regular upright `#E8E1DD`
+       - "Yome" in italic `#F26411`
+     - Letter spacing: -0.75px desktop / -0.5px mobile
+     - Margin bottom: ~20px
+
+  3. Animated Hairline Reveal Bar (No Percentage Shown):
+     - Width: ~220px–260px on desktop (70% max on mobile)
+     - Height: 2px (razor-thin hairline bar)
+     - Border radius: 9999px (full pill edges)
+     - Track color: #2C2927 (subtle low-contrast background)
+     - Fill color: #F26411 (Burnt Amber-Orange)
+     - Behavior: Animates smoothly via `transform: scaleX(0 -> 1)` within the
+       <= 400ms window using `cubic-bezier(0.22, 1, 0.36, 1)`. Zero numeric
+       percentage text is displayed.
+
+[BOTTOM-LEFT CORNER — anchored, minimal]
+  - Position: fixed/absolute bottom 24px, left 32px (16px on mobile)
+  - Text: `@Tech_with_princewill - follow for more`
+  - Font: Poppins (Geometric Sans), 12px (`label-md`) or 13px
+  - Color: #A98A7E (muted warm gray) or #E8E1DD at 75% opacity
+
+4. <= 400ms ANIMATION TIMELINE (FIRST VISIT ONLY)
+--------------------------------------------------------------------------------
+0ms – 160ms | Entrance & Bar Sweep:
+  - Canvas starts immediately on solid #151311 (prevents white flash).
+  - `logo.webp`, name, and bottom-left handle render immediately or settle in
+    within 120ms (`transform` + `opacity` only).
+  - The burnt-orange (#F26411) hairline bar sweeps `scaleX(0 -> 1)` across 200ms.
+
+200ms – 400ms | Editorial Exit:
+  - Center stack fades gently (`opacity: 1 -> 0`, 120ms).
+  - The #151311 overlay lifts upward smoothly (`transform: translateY(-100%)`
+    and `opacity: 0`, `cubic-bezier(0.22, 1, 0.36, 1)`), revealing the live
+    homepage underneath.
+  - Set `sessionStorage.setItem("twp_unveiled", "1")` and remove/hide overlay
+    (`display: none; pointer-events: none`) after exit completes.
+
+5. IMPLEMENTATION NOTES
+--------------------------------------------------------------------------------
+- Place `logo.webp` (224x224, < 15 KB — or an inline SVG monogram) in `public/`
+  or `src/assets/` and preload it in `<head>` only when not yet unveiled.
+- Never load the 2048x2048 raw PNG (`3.6 MB`) on the site.
+- Only animate `transform`, `opacity`, and `scaleX` (`transform-origin: left
+  center`) to guarantee 60fps GPU-accelerated compositing.
+- Keep the bar strictly visual—no percentage counter, no fake telemetry logs.

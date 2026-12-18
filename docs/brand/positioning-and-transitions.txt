@@ -1,0 +1,74 @@
+TECH WITH PRINCEWILL — POSITIONING & MOTION SYSTEM GUIDE
+Brand: Mukete Princewill Yome (@TECH_WITH_PRINCEWILL)
+Palette: Warm Obsidian (#151311) | Burnt Amber-Orange (#F26411) | Warm Paper (#FFF8F4) | Mint Signal (#34D399)
+
+============================================================
+1. THE ONE UNIFIED TRANSITION: "ARCHITECTURAL UNVEIL"
+============================================================
+To keep the entire website feeling cohesive, calm, and Apple-grade,
+use ONE signature transition across every section, modal, card, and image:
+
+  Easing:    cubic-bezier(0.22, 1, 0.36, 1)   /* smooth, crisp deceleration */
+  Duration:  550ms (sections/heroes) | 220ms (hover/micro-states)
+  Distance:  translateY(16px) -> translateY(0)
+  Opacity:   0 -> 1
+
+Copy-paste CSS:
+  :root {
+    --ease-unveil: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-unveil: 550ms;
+    --dur-micro: 220ms;
+  }
+
+  .unveil {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity var(--dur-unveil) var(--ease-unveil),
+                transform var(--dur-unveil) var(--ease-unveil);
+    will-change: opacity, transform;
+  }
+
+  .unveil.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .unveil {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+============================================================
+2. ASSET POSITIONING & STAGGER TIMING
+============================================================
+- First-Visit Unveil (logo.webp, 224x224 <15 KB + name + <=400ms sessionStorage-gated reveal):
+  Centered horizontally and vertically on first session visit only (`sessionStorage`).
+  On completion (<=400ms total), apply .unveil exit (fade out + translateY(-100%))
+  while the hero remains immediately visible at opacity: 1 underneath for LCP.
+
+- Navbar Monogram (logo.webp at 224x224 <15 KB, or inline SVG):
+  Top-left, height 32px–36px (`width="36" height="36"`), vertically centered inside the pill navbar.
+  Hover micro-state: subtle scale(1.04) over 220ms with --ease-unveil.
+
+- Hero Headline & Disciplines:
+  Stagger children by 80ms each:
+    1. Monogram / eyebrow   -> delay: 0ms
+    2. Name (Playfair)      -> delay: 80ms
+    3. Discipline pill      -> delay: 160ms
+    4. Primary CTA button   -> delay: 240ms
+
+- Project / Content Cards:
+  Scroll-triggered IntersectionObserver adds .is-visible as each row enters
+  the viewport, with a 60ms stagger between sibling cards.
+  Hover: translateY(-3px) + border-color shifts from #594137 to #F26411.
+
+- 404 Not Found Page:
+  Centered card inside a 100vh obsidian container. Apply the same .unveil
+  stagger (404 -> message -> Return Home pill button) on mount.
+
+- Social Banner & Open Graph Share Card:
+  Keep key text and monogram inside the central 80% safe zone so rounded
+  avatars and platform crops never clip the mark or handle.
