@@ -44,9 +44,9 @@ Copy-paste CSS:
 ============================================================
 2. ASSET POSITIONING & STAGGER TIMING
 ============================================================
-- First-Visit Unveil (logo.webp, 224x224 <15 KB + name + <=400ms sessionStorage-gated reveal):
-  Centered horizontally and vertically on first session visit only (`sessionStorage`).
-  On completion (<=400ms total), apply .unveil exit (fade out + translateY(-100%))
+- Landing/Reload Unveil (logo.webp, 224x224 <15 KB + name + 2s thin-bar fill, no percentage):
+  Centered horizontally and vertically on every full app load/reload.
+  On completion (2000ms fill + 220ms exit), apply exit (fade out + translateY(-100%))
   while the hero remains immediately visible at opacity: 1 underneath for LCP.
 
 - Navbar Monogram (logo.webp at 224x224 <15 KB, or inline SVG):

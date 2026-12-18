@@ -62,7 +62,7 @@ Every change made during development is logged here, classified by **Severity** 
 - **Changed:** Created `test_local.txt` at repository root covering dev server startup, all EN/FR routes, static preview, and `verify` gates.
 - **Why:** Provide quick step-by-step instructions to inspect the portfolio in a browser locally.
 
-### `[MINOR]` `[site]` Finish v1 overlay timing & release prep
+### `[MINOR]` `[site]` Set landing reveal to 2s reload loader
 
-- **Changed:** Tightened first-visit unveil overlay dismissal to 180ms + 180ms exit (360ms total, within `<= 400ms` budget) in `apps/site/src/layouts/BaseLayout.astro`.
-- **Why:** Complete the P1 frontend MVP with brand-consistent motion and release as portfolio v1.
+- **Changed:** Switched unveil overlay to a 2s thin-bar fill (no percentage) on every app load/reload with 220ms exit in `apps/site/src/layouts/BaseLayout.astro`; removed sessionStorage first-visit gate. Updated brand motion specs to match.
+- **Why:** Personal request for a consistent branded 2s loading feel while keeping existing Editorial Engineering pattern (no numeric counter).

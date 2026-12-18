@@ -70,10 +70,7 @@ const personSchema = {
           if (saved === "light" || saved === "dark") {
             document.documentElement.setAttribute("data-theme", saved);
           }
-          if (
-            sessionStorage.getItem("twp_unveiled") === "1" ||
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ) {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             document.documentElement.setAttribute("data-unveiled", "1");
           }
         } catch {
@@ -226,7 +223,7 @@ const personSchema = {
 
     <script is:inline>
       (function () {
-        // <= 400ms first-visit-only overlay dismissal
+        // 2s first-visit/reload overlay (no percentage) + exit transition
         const overlay = document.getElementById("twp-unveil-overlay");
         if (overlay) {
           if (document.documentElement.getAttribute("data-unveiled") === "1") {
@@ -241,8 +238,8 @@ const personSchema = {
               }
               setTimeout(function () {
                 overlay.remove();
-              }, 180);
-            }, 180);
+              }, 220);
+            }, 2000);
           }
         }
 
@@ -355,7 +352,7 @@ const personSchema = {
         height: 100%;
         background: #f26411;
         transform-origin: left center;
-        animation: twpFill 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: twpFill 2000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       @keyframes twpFill {

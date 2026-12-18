@@ -1,24 +1,22 @@
 ================================================================================
-TECH WITH PRINCEWILL — LANDING / FIRST-VISIT UNVEIL SPECIFICATION
-Concept: Option 3 — Editorial Split-Curtain Reveal (First-Visit Only)
-Duration: <= 400ms (400ms total; skipped on repeat visits via sessionStorage)
+TECH WITH PRINCEWILL — LANDING / RELOAD UNVEIL SPECIFICATION
+Concept: Option 3 — Editorial Split-Curtain Reveal (Every App Load/Reload)
+Duration: 2000ms load + 220ms exit (no percentage counter)
 Asset Reference: logo.webp (224x224 transparent monogram, < 15 KB, 2x retina for 112px)
 ================================================================================
 
 1. OVERVIEW
 --------------------------------------------------------------------------------
-This is a lightweight, first-visit-only entrance reveal upon entering the site
-for the first time in a browser session. It establishes editorial brand
-authority while protecting Core Web Vitals (LCP <= 2.0s, first load <= 500 KB).
+This is a branded entrance reveal shown on every full app load/reload. It
+establishes editorial brand authority using the existing Editorial Engineering
+visual pattern (monogram + display name + thin accent bar, no percentage).
 
 - Full-viewport overlay: 100vw x 100vh, fixed position, highest z-index.
-- Session gating: Check `sessionStorage.getItem("twp_unveiled")` in an inline
-  `<head>` script (setting a root attribute/class before first paint) so repeat
-  page loads and internal navigations skip the overlay with zero flash or delay.
-- Total sequence duration: <= 400ms (no percentage counter, no artificial wait).
-- Exit transition: Smooth split-curtain or vertical lift reveal into the site.
+- Trigger: Shows on each restart/reload of the app (no sessionStorage skip).
+- Total load duration: 2000ms (thin bar fills via `scaleX`, no numeric text).
+- Exit transition: Smooth vertical lift reveal into the site (220ms).
 - LCP rule: Underlying hero content and hero media remain rendered at
-  `opacity: 1` (never gated behind `opacity: 0`) so LCP is never delayed.
+  `opacity: 1` (never gated behind `opacity: 0`) beneath the overlay.
 - Accessibility: Honor `prefers-reduced-motion: reduce` (skip overlay
   immediately) and mark the overlay `aria-hidden="true"`.
 
@@ -68,21 +66,19 @@ The layout is vertically and horizontally centered with generous negative space.
   - Font: Poppins (Geometric Sans), 12px (`label-md`) or 13px
   - Color: #A98A7E (muted warm gray) or #E8E1DD at 75% opacity
 
-4. <= 400ms ANIMATION TIMELINE (FIRST VISIT ONLY)
+4. 2s ANIMATION TIMELINE (EVERY LOAD / RELOAD)
 --------------------------------------------------------------------------------
-0ms – 160ms | Entrance & Bar Sweep:
+0ms – 2000ms | Entrance & Bar Fill:
   - Canvas starts immediately on solid #151311 (prevents white flash).
-  - `logo.webp`, name, and bottom-left handle render immediately or settle in
-    within 120ms (`transform` + `opacity` only).
-  - The burnt-orange (#F26411) hairline bar sweeps `scaleX(0 -> 1)` across 200ms.
+  - `logo.webp`, name, and bottom-left handle render immediately.
+  - The burnt-orange (#F26411) hairline bar fills `scaleX(0 -> 1)` across 2000ms
+    using `cubic-bezier(0.22, 1, 0.36, 1)`. No numeric percentage is displayed.
 
-200ms – 400ms | Editorial Exit:
-  - Center stack fades gently (`opacity: 1 -> 0`, 120ms).
+2000ms – 2220ms | Editorial Exit:
   - The #151311 overlay lifts upward smoothly (`transform: translateY(-100%)`
-    and `opacity: 0`, `cubic-bezier(0.22, 1, 0.36, 1)`), revealing the live
-    homepage underneath.
-  - Set `sessionStorage.setItem("twp_unveiled", "1")` and remove/hide overlay
-    (`display: none; pointer-events: none`) after exit completes.
+    and `opacity: 0`, 220ms, `cubic-bezier(0.22, 1, 0.36, 1)`), revealing the
+    live homepage underneath.
+  - Overlay is removed after exit completes.
 
 5. IMPLEMENTATION NOTES
 --------------------------------------------------------------------------------
