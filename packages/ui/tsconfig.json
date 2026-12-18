@@ -1,0 +1,7 @@
+{
+  "extends": "@folio/config/tsconfig.react.json",
+  "compilerOptions": {
+    "rootDir": "src"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

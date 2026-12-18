@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { ContactIsland } from "../../../components/ContactIsland";
+import { LOCALES, parseLocale } from "../../../lib/i18n";
+import { getSnapshot } from "../../../lib/snapshot";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = parseLocale(Astro.params.locale);
+const snapshot = getSnapshot();
+---
+
+<BaseLayout
+  locale={locale}
+  title={locale === "fr" ? "Contact — Mukete Princewill Yome" : "Contact — Mukete Princewill Yome"}
+  description={locale === "fr"
+    ? "Contactez-moi par email ou WhatsApp."
+    : "Reach out by email or WhatsApp."}
+  currentPath={`/${locale}/contact`}
+>
+  <section class="folio-shell folio-shell--sp-lg">
+    <div
+      class="folio-container folio-container--narrow"
+      style="display: flex; flex-direction: column; gap: 24px;"
+    >
+      <div>
+        <div class="t-eyebrow">{locale === "fr" ? "CONTACT DIRECT" : "DIRECT CONTACT"}</div>
+        <h1 class="t-display" style="margin-top: 8px;">
+          {locale === "fr" ? "Parlons de votre projet" : "Let's build something solid"}
+        </h1>
+        <p class="t-body" style="margin-top: 10px;">
+          {
+            locale === "fr"
+              ? "Disponible pour des stages en génie logiciel, missions freelance et collaborations."
+              : "Open to software engineering internships, freelance builds, and technical collaborations."
+          }
+        </p>
+      </div>
+
+      <ContactIsland
+        client:visible
+        locale={locale}
+        publicEmail={snapshot.profile.publicEmail}
+        whatsappNumber={snapshot.profile.whatsappNumber}
+      />
+    </div>
+  </section>
+</BaseLayout>

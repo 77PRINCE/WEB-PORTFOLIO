@@ -1,0 +1,538 @@
+---
+import "@fontsource-variable/playfair-display";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/spline-sans-mono/500.css";
+import "@folio/ui/styles/tokens.css";
+import "@folio/ui/styles/editorial.css";
+import type { Locale } from "@folio/contracts";
+import { alternateLocale, NAV_ITEMS, switchLocalePath } from "../lib/i18n";
+import { getSnapshot } from "../lib/snapshot";
+
+export interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  currentPath: string;
+  enableUnveilOverlay?: boolean;
+}
+
+const { locale, title, description, currentPath, enableUnveilOverlay = false } = Astro.props;
+
+const snapshot = getSnapshot();
+const otherLocale = alternateLocale(locale);
+const switchHref = switchLocalePath(currentPath, otherLocale);
+const canonicalUrl = new URL(currentPath, Astro.site);
+const enUrl = new URL(switchLocalePath(currentPath, "en"), Astro.site);
+const frUrl = new URL(switchLocalePath(currentPath, "fr"), Astro.site);
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: `${snapshot.profile.displayName} ${snapshot.profile.italicSurname ?? ""}`.trim(),
+  alternateName: snapshot.profile.channelName,
+  url: Astro.site?.toString(),
+  email: snapshot.profile.publicEmail,
+  sameAs: snapshot.socialLinks.filter((s) => s.visible).map((s) => s.url),
+};
+---
+
+<!doctype html>
+<html lang={locale} data-theme={snapshot.theme.defaultMode}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem("folio-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+          if (
+            sessionStorage.getItem("twp_unveiled") === "1" ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            document.documentElement.setAttribute("data-unveiled", "1");
+          }
+        } catch {
+          /* storage unavailable */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      {locale === "fr" ? "Aller au contenu principal" : "Skip to main content"}
+    </a>
+
+    {
+      enableUnveilOverlay && (
+        <div id="twp-unveil-overlay" class="twp-overlay" aria-hidden="true">
+          <div class="twp-overlay__stack">
+            <img
+              src="/logo.webp"
+              alt=""
+              width="96"
+              height="96"
+              loading="eager"
+              decoding="async"
+              class="twp-overlay__logo"
+            />
+            <div class="twp-overlay__name">
+              {snapshot.profile.displayName}{" "}
+              {snapshot.profile.italicSurname && <em>{snapshot.profile.italicSurname}</em>}
+            </div>
+            <div class="twp-overlay__track">
+              <div class="twp-overlay__fill" />
+            </div>
+          </div>
+          <div class="twp-overlay__handle">{snapshot.profile.handle}</div>
+        </div>
+      )
+    }
+
+    <header class="site-header">
+      <nav
+        class="pill-nav"
+        aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}
+      >
+        <a class="pill-nav__brand" href={`/${locale}/`} aria-label={snapshot.profile.channelName}>
+          <img
+            src="/logo.webp"
+            alt="Tech with Princewill monogram"
+            width="34"
+            height="34"
+            loading="eager"
+            decoding="async"
+            class="pill-nav__logo"
+          />
+          <span class="pill-nav__title">{snapshot.profile.channelName}</span>
+        </a>
+
+        <div class="pill-nav__links" id="desktop-nav">
+          {
+            NAV_ITEMS.map((item) => {
+              const href = `/${locale}${item.href}`;
+              const active = currentPath.startsWith(href);
+              return (
+                <a
+                  href={href}
+                  class={`pill-nav__link ${active ? "is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label[locale]}
+                </a>
+              );
+            })
+          }
+        </div>
+
+        <div class="pill-nav__controls">
+          <a
+            href={switchHref}
+            class="pill-nav__ctrl"
+            aria-label={locale === "fr" ? "Passer en anglais" : "Switch to French"}
+          >
+            {otherLocale.toUpperCase()}
+          </a>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="pill-nav__ctrl"
+            aria-label={locale === "fr" ? "Changer de thème" : "Toggle color theme"}
+          >
+            <span data-theme-label>◐</span>
+          </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="pill-nav__ctrl pill-nav__burger"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label={locale === "fr" ? "Ouvrir le menu" : "Open menu"}
+          >
+            ☰
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        {
+          NAV_ITEMS.map((item) => {
+            const href = `/${locale}${item.href}`;
+            return (
+              <a href={href} class="mobile-drawer__link">
+                {item.label[locale]}
+              </a>
+            );
+          })
+        }
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="folio-container site-footer__inner">
+        <div>
+          <strong style="font-family: var(--font-display); font-size: 1.15rem;">
+            {snapshot.profile.displayName}{" "}
+            <em style="color: var(--c-accent);">{snapshot.profile.italicSurname}</em>
+          </strong>
+          <div class="t-mono-sm" style="color: var(--c-fg-variant); margin-top: 4px;">
+            {snapshot.profile.channelName} · {snapshot.profile.location[locale]}
+          </div>
+        </div>
+        <div class="site-footer__links">
+          {
+            snapshot.socialLinks
+              .filter((s) => s.visible)
+              .map((s) => (
+                <a href={s.url} target="_blank" rel="noopener noreferrer" class="t-mono-sm">
+                  {s.label}
+                </a>
+              ))
+          }
+          <a href={`/${locale}/engineering`} class="t-mono-sm">
+            {locale === "fr" ? "Architecture" : "Engineering"}
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        // <= 400ms first-visit-only overlay dismissal
+        const overlay = document.getElementById("twp-unveil-overlay");
+        if (overlay) {
+          if (document.documentElement.getAttribute("data-unveiled") === "1") {
+            overlay.remove();
+          } else {
+            setTimeout(function () {
+              overlay.classList.add("is-exiting");
+              try {
+                sessionStorage.setItem("twp_unveiled", "1");
+              } catch {
+                /* storage unavailable */
+              }
+              setTimeout(function () {
+                overlay.remove();
+              }, 180);
+            }, 180);
+          }
+        }
+
+        // Theme toggle
+        const themeBtn = document.getElementById("theme-toggle");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            const cur = document.documentElement.getAttribute("data-theme") || "dark";
+            const next = cur === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try {
+              localStorage.setItem("folio-theme", next);
+            } catch {
+              /* storage unavailable */
+            }
+          });
+        }
+
+        // Mobile drawer
+        const menuBtn = document.getElementById("menu-toggle");
+        const drawer = document.getElementById("mobile-drawer");
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener("click", function () {
+            const open = menuBtn.getAttribute("aria-expanded") === "true";
+            menuBtn.setAttribute("aria-expanded", String(!open));
+            drawer.hidden = open;
+          });
+        }
+
+        // Scroll unveil
+        const items = document.querySelectorAll(".unveil");
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08 },
+          );
+          items.forEach(function (el) {
+            obs.observe(el);
+          });
+        } else {
+          items.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
+      })();
+    </script>
+
+    <style>
+      html[data-unveiled="1"] .twp-overlay {
+        display: none !important;
+      }
+
+      .twp-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background-color: #151311;
+        color: #e8e1dd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .twp-overlay.is-exiting {
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .twp-overlay__stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        text-align: center;
+        padding: 24px;
+      }
+
+      .twp-overlay__name {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 4vw, 3rem);
+        font-weight: 600;
+      }
+
+      .twp-overlay__name em {
+        font-style: italic;
+        color: #f26411;
+      }
+
+      .twp-overlay__track {
+        width: min(240px, 70vw);
+        height: 2px;
+        border-radius: 9999px;
+        background: #2c2927;
+        overflow: hidden;
+      }
+
+      .twp-overlay__fill {
+        width: 100%;
+        height: 100%;
+        background: #f26411;
+        transform-origin: left center;
+        animation: twpFill 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes twpFill {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .twp-overlay__handle {
+        position: absolute;
+        bottom: 24px;
+        left: 28px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: #a98a7e;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 16px;
+        z-index: 50;
+        padding-inline: 16px;
+      }
+
+      .pill-nav {
+        max-width: 1216px;
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 12px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--c-border);
+        background-color: color-mix(in srgb, var(--c-surface) 92%, transparent);
+        backdrop-filter: blur(8px);
+      }
+
+      .pill-nav__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding-inline: 6px;
+      }
+
+      .pill-nav__logo {
+        width: 34px;
+        height: 34px;
+        transition: transform var(--dur-micro) var(--ease-unveil);
+      }
+
+      .pill-nav__brand:hover .pill-nav__logo {
+        transform: scale(1.04);
+      }
+
+      .pill-nav__title {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .pill-nav__links {
+        display: none;
+        align-items: center;
+        gap: 4px;
+      }
+
+      @media (min-width: 900px) {
+        .pill-nav__links {
+          display: flex;
+        }
+        .pill-nav__burger {
+          display: none !important;
+        }
+      }
+
+      .pill-nav__link {
+        padding: 8px 14px;
+        border-radius: var(--radius-pill);
+        font-size: 0.85rem;
+        color: var(--c-fg-variant);
+        transition:
+          color var(--dur-micro) var(--ease-unveil),
+          background-color var(--dur-micro) var(--ease-unveil);
+      }
+
+      .pill-nav__link:hover,
+      .pill-nav__link.is-active {
+        color: var(--c-fg);
+        background-color: var(--c-raised);
+      }
+
+      .pill-nav__link.is-active {
+        border: 1px solid var(--c-accent);
+      }
+
+      .pill-nav__controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pill-nav__ctrl {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--c-border);
+        background-color: var(--c-raised);
+        color: var(--c-fg);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        cursor: pointer;
+      }
+
+      .pill-nav__ctrl:hover {
+        border-color: var(--c-accent);
+      }
+
+      .mobile-drawer {
+        max-width: 1216px;
+        margin: 8px auto 0;
+        padding: 12px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--c-border);
+        background-color: var(--c-surface);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .mobile-drawer[hidden] {
+        display: none;
+      }
+
+      .mobile-drawer__link {
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        font-size: 0.95rem;
+      }
+
+      .mobile-drawer__link:hover {
+        background-color: var(--c-raised);
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--c-border);
+        padding-block: 36px;
+        margin-top: 40px;
+      }
+
+      .site-footer__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .site-footer__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        color: var(--c-fg-variant);
+      }
+
+      .site-footer__links a:hover {
+        color: var(--c-accent);
+      }
+    </style>
+  </body>
+</html>

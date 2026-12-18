@@ -1,0 +1,89 @@
+---
+import { Button, Icon, MediaImage, Tag } from "@folio/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { LOCALES, parseLocale } from "../../../lib/i18n";
+import { getSnapshot } from "../../../lib/snapshot";
+
+export function getStaticPaths() {
+  const snapshot = getSnapshot();
+  return LOCALES.flatMap((locale) =>
+    snapshot.projects.map((project) => ({
+      params: { locale, slug: project.slug },
+      props: { project },
+    })),
+  );
+}
+
+const locale = parseLocale(Astro.params.locale);
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${project.title[locale]} — Mukete Princewill Yome`}
+  description={project.summary[locale]}
+  currentPath={`/${locale}/projects/${project.slug}`}
+>
+  <section class="folio-shell folio-shell--sp-lg">
+    <div
+      class="folio-container folio-container--narrow"
+      style="display: flex; flex-direction: column; gap: 28px;"
+    >
+      <div>
+        <a href={`/${locale}/projects`} class="t-mono-sm" style="color: var(--c-primary);">
+          ← {locale === "fr" ? "Retour aux projets" : "Back to projects"}
+        </a>
+        <div class="t-eyebrow" style="margin-top: 16px;">
+          {project.year} · {project.role[locale]}
+        </div>
+        <h1 class="t-display" style="margin-top: 8px;">{project.title[locale]}</h1>
+        <p class="t-body" style="margin-top: 12px;">{project.summary[locale]}</p>
+      </div>
+
+      <MediaImage media={project.cover} priority={true} sizes="(max-width: 860px) 92vw, 800px" />
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        {project.tech.map((t) => <Tag>{t}</Tag>)}
+      </div>
+
+      {
+        project.metrics.length > 0 && (
+          <div class="folio-grid folio-grid--3">
+            {project.metrics.map((m) => (
+              <div class="folio-card">
+                <div style="font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; color: var(--c-accent);">
+                  {m.value}
+                </div>
+                <div class="t-eyebrow">{m.label[locale]}</div>
+              </div>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        project.sections.map((sec) => (
+          <article class="folio-card">
+            <h2 class="t-headline-md">{sec.heading[locale]}</h2>
+            <p class="t-body" style="margin: 0;">
+              {sec.body[locale]}
+            </p>
+          </article>
+        ))
+      }
+
+      {
+        project.links.length > 0 && (
+          <div class="folio-hero__actions">
+            {project.links.map((link) => (
+              <Button href={link.url} variant="secondary" external={link.url.startsWith("http")}>
+                <Icon name={link.kind === "repo" ? "repo" : "live"} size={16} />
+                <span>{link.label[locale]}</span>
+              </Button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

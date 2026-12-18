@@ -1,0 +1,21 @@
+---
+import { BlockRenderer } from "@folio/ui";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSnapshot } from "../lib/snapshot";
+
+const snapshot = getSnapshot();
+const homePage = snapshot.pages.find((p) => p.slug === "home");
+if (!homePage) {
+  throw new Error("Missing 'home' page in seed snapshot");
+}
+---
+
+<BaseLayout
+  locale="en"
+  title={homePage.title.en}
+  description={homePage.description.en}
+  currentPath="/en/"
+  enableUnveilOverlay={true}
+>
+  {homePage.blocks.map((block) => <BlockRenderer block={block} locale="en" snapshot={snapshot} />)}
+</BaseLayout>

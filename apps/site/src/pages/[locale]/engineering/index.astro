@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { LOCALES, parseLocale } from "../../../lib/i18n";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = parseLocale(Astro.params.locale);
+
+const cards =
+  locale === "fr"
+    ? [
+        {
+          eyebrow: "ADR-003 · CONTRATS ZOD",
+          title: "Un seul schéma partout",
+          body: "Tous les types, la validation du snapshot et les futurs formulaires d'administration dérivent de @folio/contracts sans duplication.",
+        },
+        {
+          eyebrow: "ADR-005 · ASTRO STATIQUE",
+          title: "Zéro JS par défaut",
+          body: "Pages compilées en HTML/CSS pur. Seuls les îlots interactifs (comme le formulaire de contact) sont hydratés à la demande.",
+        },
+        {
+          eyebrow: "QUALITÉ · WCAG 2.2 AA",
+          title: "Contrastes testés en CI",
+          body: "Le script `pnpm contrast` vérifie mathématiquement les paires de couleurs Warm Obsidian (#151311) et Warm Paper (#FFF8F4).",
+        },
+        {
+          eyebrow: "PHASE 2+ · PIPELINE AWS",
+          title: "Prêt pour S3 + CloudFront + Aurora",
+          body: "Le site public lit uniquement un snapshot JSON validé, totalement découplé de l'admin et de la base de données à l'exécution.",
+        },
+      ]
+    : [
+        {
+          eyebrow: "ADR-003 · ZOD CONTRACTS",
+          title: "One Schema Everywhere",
+          body: "All TypeScript types, build-time snapshot validation, and future admin forms derive from @folio/contracts with zero duplication.",
+        },
+        {
+          eyebrow: "ADR-005 · STATIC ASTRO",
+          title: "Zero JS by Default",
+          body: "Pages compile to static HTML/CSS. Only explicit interactive islands (such as the contact composer) hydrate on visibility.",
+        },
+        {
+          eyebrow: "GATES · WCAG 2.2 AA",
+          title: "Automated Contrast & Type Gates",
+          body: "Every build runs strict TypeScript, ESLint dependency boundaries, Vitest unit/component suites, and `pnpm contrast`.",
+        },
+        {
+          eyebrow: "PHASE 2+ · AWS PIPELINE",
+          title: "Decoupled Snapshot Architecture",
+          body: "Public pages depend on zero runtime DB queries, making CloudFront + S3 delivery fast and immune to backend cold starts.",
+        },
+      ];
+---
+
+<BaseLayout
+  locale={locale}
+  title={locale === "fr"
+    ? "Ingénierie — Tech with Princewill"
+    : "Engineering — Tech with Princewill"}
+  description={locale === "fr"
+    ? "Architecture, décisions ADRs et standards qualité de ce site."
+    : "System architecture, ADRs, and quality gates behind this portfolio."}
+  currentPath={`/${locale}/engineering`}
+>
+  <section class="folio-shell folio-shell--sp-lg">
+    <div class="folio-container" style="display: flex; flex-direction: column; gap: 32px;">
+      <div>
+        <div class="t-eyebrow">FOLIO ARCHITECTURE · P1 MVP</div>
+        <h1 class="t-display" style="margin-top: 8px;">
+          {locale === "fr" ? "Comment ce portfolio est conçu" : "How This Portfolio Is Engineered"}
+        </h1>
+        <p class="t-body" style="margin-top: 12px;">
+          {
+            locale === "fr"
+              ? "Une vitrine de discipline logicielle : frontières strictes entre packages, schémas Zod partagés, et emplacements média zéro-CLS."
+              : "Built as an engineering case study: strict package boundaries, shared Zod contracts, automated WCAG contrast gates, and zero-CLS reserved media slots."
+          }
+        </p>
+      </div>
+
+      <div class="folio-grid folio-grid--2">
+        {
+          cards.map((c) => (
+            <article class="folio-card unveil">
+              <div class="t-eyebrow">{c.eyebrow}</div>
+              <h2 class="t-headline-md">{c.title}</h2>
+              <p class="folio-card__summary">{c.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

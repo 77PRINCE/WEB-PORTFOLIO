@@ -1,0 +1,31 @@
+---
+import { BlockRenderer } from "@folio/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { LOCALES, parseLocale } from "../../lib/i18n";
+import { getSnapshot } from "../../lib/snapshot";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = parseLocale(Astro.params.locale);
+const snapshot = getSnapshot();
+const homePage = snapshot.pages.find((p) => p.slug === "home");
+if (!homePage) {
+  throw new Error("Missing 'home' page in seed snapshot");
+}
+---
+
+<BaseLayout
+  locale={locale}
+  title={homePage.title[locale]}
+  description={homePage.description[locale]}
+  currentPath={`/${locale}/`}
+  enableUnveilOverlay={true}
+>
+  {
+    homePage.blocks.map((block) => (
+      <BlockRenderer block={block} locale={locale} snapshot={snapshot} />
+    ))
+  }
+</BaseLayout>

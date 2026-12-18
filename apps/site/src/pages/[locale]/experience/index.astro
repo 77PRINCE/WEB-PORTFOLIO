@@ -1,0 +1,40 @@
+---
+import { BlockRenderer } from "@folio/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { LOCALES, parseLocale } from "../../../lib/i18n";
+import { getSnapshot } from "../../../lib/snapshot";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = parseLocale(Astro.params.locale);
+const snapshot = getSnapshot();
+---
+
+<BaseLayout
+  locale={locale}
+  title={locale === "fr"
+    ? "Parcours — Mukete Princewill Yome"
+    : "Experience — Mukete Princewill Yome"}
+  description={locale === "fr"
+    ? "Expérience professionnelle et formation."
+    : "Engineering experience and computer engineering education."}
+  currentPath={`/${locale}/experience`}
+>
+  <BlockRenderer
+    locale={locale}
+    snapshot={snapshot}
+    block={{
+      type: "timeline",
+      version: 1,
+      shell: { width: "normal", spacing: "lg", tone: "default", visible: true, layers: [] },
+      props: {
+        eyebrow: { en: "CAREER & EDUCATION", fr: "PARCOURS & FORMATION" },
+        heading: { en: "Experience & Education", fr: "Expérience & Formation" },
+        include: ["experience", "education"],
+        limit: 20,
+      },
+    }}
+  />
+</BaseLayout>

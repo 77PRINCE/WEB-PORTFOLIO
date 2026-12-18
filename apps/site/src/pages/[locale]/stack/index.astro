@@ -1,0 +1,39 @@
+---
+import { BlockRenderer } from "@folio/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { LOCALES, parseLocale } from "../../../lib/i18n";
+import { getSnapshot } from "../../../lib/snapshot";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = parseLocale(Astro.params.locale);
+const snapshot = getSnapshot();
+---
+
+<BaseLayout
+  locale={locale}
+  title={locale === "fr"
+    ? "Stack Technique — Mukete Princewill Yome"
+    : "Tech Stack — Mukete Princewill Yome"}
+  description={locale === "fr"
+    ? "Langages, frameworks, bases de données et cloud."
+    : "Languages, frameworks, databases, and cloud tools."}
+  currentPath={`/${locale}/stack`}
+>
+  <BlockRenderer
+    locale={locale}
+    snapshot={snapshot}
+    block={{
+      type: "tech-stack",
+      version: 1,
+      shell: { width: "normal", spacing: "lg", tone: "default", visible: true, layers: [] },
+      props: {
+        eyebrow: { en: "TOOLBOX", fr: "BOÎTE À OUTILS" },
+        heading: { en: "Full Technology Stack", fr: "Stack Technique Complet" },
+        featuredOnly: false,
+      },
+    }}
+  />
+</BaseLayout>

@@ -1,0 +1,58 @@
+TECH WITH PRINCEWILL (folio) — LOCAL RUN & BROWSER TESTING GUIDE
+====================================================================
+
+1. PREREQUISITES
+----------------
+- Node.js >= 22 (tested on v22.22.1)
+- pnpm 10.x (run via `npx pnpm@10.28.0` if `pnpm` is not installed globally,
+  or install globally once with: `npm install -g pnpm@10.28.0`)
+
+2. INSTALL DEPENDENCIES (first time only)
+-----------------------------------------
+  cd /home/princewill/projects/WEB-PORTFOLIO
+  npx pnpm@10.28.0 install
+
+3. START THE LOCAL DEV SERVER (HOT RELOAD)
+------------------------------------------
+  cd /home/princewill/projects/WEB-PORTFOLIO
+  npx pnpm@10.28.0 dev
+
+Then open your browser to:
+  http://localhost:4321/en/
+
+4. ROUTES TO TEST IN THE BROWSER
+--------------------------------
+- English Home (with <=400ms first-visit unveil): http://localhost:4321/en/
+- French Home:                                    http://localhost:4321/fr/
+- Projects Archive:                               http://localhost:4321/en/projects
+- Project Detail:                                 http://localhost:4321/en/projects/folio-publishing-platform
+- Videos:                                         http://localhost:4321/en/videos
+- Certifications:                                 http://localhost:4321/en/certifications
+- Experience & Education:                         http://localhost:4321/en/experience
+- Events:                                         http://localhost:4321/en/events
+- Tech Stack:                                     http://localhost:4321/en/stack
+- About:                                          http://localhost:4321/en/about
+- Contact (Email + WhatsApp composer):            http://localhost:4321/en/contact
+- Engineering / Architecture Page:                http://localhost:4321/en/engineering
+- 404 Page:                                       http://localhost:4321/does-not-exist
+
+5. PREVIEW THE PRODUCTION STATIC BUILD LOCALLY
+----------------------------------------------
+  cd /home/princewill/projects/WEB-PORTFOLIO
+  npx pnpm@10.28.0 build
+  npx pnpm@10.28.0 --filter @folio/site preview
+
+Then open: http://localhost:4321/en/
+
+6. RUN ALL QUALITY GATES
+------------------------
+  npx pnpm@10.28.0 verify
+
+(Runs: format:check -> lint -> typecheck -> test -> contrast -> build)
+
+NOTES
+-----
+- To replay the first-visit <=400ms unveil overlay, open DevTools ->
+  Application -> Session Storage -> delete `twp_unveiled` and refresh.
+- Toggle Dark (Warm Obsidian) / Light (Warm Paper) via the top-right `◐` button.
+- Toggle EN / FR via the top-right `FR` / `EN` pill.

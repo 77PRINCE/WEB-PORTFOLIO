@@ -1,0 +1,54 @@
+---
+import { BlockRenderer, MediaImage } from "@folio/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { LOCALES, parseLocale } from "../../../lib/i18n";
+import { getSnapshot } from "../../../lib/snapshot";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = parseLocale(Astro.params.locale);
+const snapshot = getSnapshot();
+---
+
+<BaseLayout
+  locale={locale}
+  title={locale === "fr" ? "À propos — Mukete Princewill Yome" : "About — Mukete Princewill Yome"}
+  description={snapshot.profile.bio[locale]}
+  currentPath={`/${locale}/about`}
+>
+  <section class="folio-shell folio-shell--sp-lg">
+    <div
+      class="folio-container folio-container--narrow"
+      style="display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: center;"
+    >
+      <MediaImage
+        media={snapshot.profile.avatar}
+        priority={true}
+        sizes="(max-width: 768px) 80vw, 320px"
+      />
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="t-eyebrow">{snapshot.profile.location[locale]}</div>
+        <h1 class="t-headline">
+          {snapshot.profile.displayName}
+          <em>{snapshot.profile.italicSurname}</em>
+        </h1>
+        <p class="t-body" style="margin: 0;">{snapshot.profile.bio[locale]}</p>
+      </div>
+    </div>
+  </section>
+
+  <BlockRenderer
+    locale={locale}
+    snapshot={snapshot}
+    block={{
+      type: "social-links",
+      version: 1,
+      shell: { width: "narrow", spacing: "sm", tone: "raised", visible: true, layers: [] },
+      props: {
+        heading: { en: "Profiles & Channels", fr: "Profils & Chaînes" },
+      },
+    }}
+  />
+</BaseLayout>

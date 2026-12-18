@@ -1,0 +1,68 @@
+/* Canonical Editorial Engineering tokens — aligned with docs/design/color-palette.md */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #151311;
+  --c-surface-low: #1d1b19;
+  --c-surface: #211f1d;
+  --c-raised: #2c2927;
+  --c-border: #594137;
+  --c-fg: #e8e1dd;
+  --c-fg-variant: #e1bfb2;
+  --c-muted: #a98a7e;
+  --c-accent: #f26411;
+  --c-accent-fg: #1d1b19;
+  --c-primary: #ffb596;
+  --c-signal: #34d399;
+  --c-signal-fg: #002114;
+  --c-signal-container: #003825;
+  --c-signal-on-container: #beffdc;
+  --c-error: #ffb4ab;
+  --c-success: #16a34a;
+  --c-warn: #b45309;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-bg: #fff8f4;
+  --c-surface-low: #f9f2ee;
+  --c-surface: #f3ede9;
+  --c-raised: #ede7e3;
+  --c-border: #e1bfb2;
+  --c-fg: #1d1b19;
+  --c-fg-variant: #594137;
+  --c-muted: #8d7165;
+  --c-accent: #9f3d00;
+  --c-accent-fg: #ffffff;
+  --c-primary: #9f3d00;
+  --c-signal: #047857;
+  --c-signal-fg: #ffffff;
+  --c-signal-container: #d1fae5;
+  --c-signal-on-container: #064e3b;
+  --c-error: #ba1a1a;
+  --c-success: #16a34a;
+  --c-warn: #b45309;
+}
+
+:root {
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --ease-unveil: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-unveil: 550ms;
+  --dur-micro: 220ms;
+
+  --step--1: clamp(0.75rem, 0.73rem + 0.1vw, 0.875rem);
+  --step-0: clamp(0.9375rem, 0.9rem + 0.18vw, 1rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.25rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.75vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.45rem + 1.4vw, 2.25rem);
+  --step-4: clamp(2rem, 1.45rem + 2.6vw, 3.5rem);
+}

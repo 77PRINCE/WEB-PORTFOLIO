@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  title="404 — Route Not Found | Tech with Princewill"
+  description="The requested route does not exist on this system."
+  currentPath="/404"
+>
+  <section class="folio-shell folio-shell--sp-lg">
+    <div class="folio-container folio-container--narrow">
+      <div
+        class="unveil is-visible"
+        style="padding: 48px 32px; border-radius: var(--radius-lg); border: 1px solid var(--c-border); background: var(--c-surface); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;"
+      >
+        <img src="/logo.webp" alt="Tech with Princewill monogram" width="72" height="72" />
+        <h1 class="t-display" style="font-size: clamp(3.5rem, 8vw, 5.5rem); margin: 0;">404</h1>
+        <p style="margin: 0; font-size: 1.15rem;">
+          I'm sorry — the route you're looking for doesn't exist on this system.
+        </p>
+        <p class="t-mono-sm" style="margin: 0; color: var(--c-fg-variant);">
+          It may have been moved, renamed, or never shipped to production.
+        </p>
+        <a href="/en/" class="folio-btn folio-btn--primary">Return Home →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import { BlockRenderer } from "@folio/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { LOCALES, parseLocale } from "../../../lib/i18n";
+import { getSnapshot } from "../../../lib/snapshot";
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = parseLocale(Astro.params.locale);
+const snapshot = getSnapshot();
+
+const title =
+  locale === "fr" ? "Projets — Mukete Princewill Yome" : "Projects — Mukete Princewill Yome";
+const desc =
+  locale === "fr"
+    ? "Projets logiciels, API backend et systèmes data."
+    : "Software engineering projects, backend APIs, and data systems.";
+---
+
+<BaseLayout locale={locale} title={title} description={desc} currentPath={`/${locale}/projects`}>
+  <BlockRenderer
+    locale={locale}
+    snapshot={snapshot}
+    block={{
+      type: "collection-grid",
+      version: 1,
+      shell: { width: "normal", spacing: "lg", tone: "default", visible: true, layers: [] },
+      props: {
+        eyebrow: { en: "ARCHIVE", fr: "ARCHIVE" },
+        heading: { en: "All Projects", fr: "Tous les projets" },
+        collection: "projects",
+        source: "all",
+        limit: 24,
+        columns: "3",
+      },
+    }}
+  />
+</BaseLayout>
