@@ -91,7 +91,7 @@ export function HeroBlock({
       </div>
 
       {showPortrait ? (
-        <div>
+        <div className="folio-hero__portrait">
           <MediaImage
             media={profile.heroPortrait}
             priority={true}

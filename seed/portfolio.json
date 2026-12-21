@@ -91,6 +91,14 @@
       "handle": "muketeprincewill",
       "url": "https://www.kaggle.com/muketeprincewill",
       "visible": true
+    },
+    {
+      "id": "soc-wa",
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "handle": "+237 670 858 875",
+      "url": "https://wa.me/237670858875",
+      "visible": true
     }
   ],
   "techItems": [
@@ -230,7 +238,10 @@
       "status": "published",
       "featured": true,
       "year": 2026,
-      "role": { "en": "Solo Architect & Builder", "fr": "Architecte & Développeur" },
+      "role": {
+        "en": "Solo Architect & Builder",
+        "fr": "Architecte & Développeur"
+      },
       "cover": {
         "src": null,
         "alt": "Architecture diagram or UI preview for Folio platform",
@@ -244,27 +255,39 @@
       "links": [
         {
           "kind": "repo",
-          "label": { "en": "Source", "fr": "Code source" },
+          "label": {
+            "en": "Source",
+            "fr": "Code source"
+          },
           "url": "https://github.com/77PRINCE/WEB-PORTFOLIO"
         }
       ],
       "sections": [
         {
-          "heading": { "en": "Problem", "fr": "Problème" },
+          "heading": {
+            "en": "Problem",
+            "fr": "Problème"
+          },
           "body": {
             "en": "Personal portfolios often couple public page rendering to heavy runtime backends or hardcode content inside React components.",
             "fr": "Les portfolios couplent souvent le rendu public à des backends lourds ou codent le contenu en dur dans les composants."
           }
         },
         {
-          "heading": { "en": "Approach", "fr": "Approche" },
+          "heading": {
+            "en": "Approach",
+            "fr": "Approche"
+          },
           "body": {
             "en": "Separated pure Zod schemas in packages/contracts, presentational React blocks in packages/ui, and zero-JS-by-default Astro routes with EN/FR support.",
             "fr": "Séparation entre schémas Zod dans packages/contracts, blocs React purs dans packages/ui et routes Astro bilingues EN/FR sans JS superflu."
           }
         },
         {
-          "heading": { "en": "Outcome", "fr": "Résultat" },
+          "heading": {
+            "en": "Outcome",
+            "fr": "Résultat"
+          },
           "body": {
             "en": "Deterministic static builds with automated contrast checks and reserved zero-CLS media slots ready for S3 + CloudFront.",
             "fr": "Builds statiques déterministes avec vérification automatique des contrastes et emplacements média sans décalage de mise en page."
@@ -272,9 +295,27 @@
         }
       ],
       "metrics": [
-        { "label": { "en": "LCP Target", "fr": "Cible LCP" }, "value": "<= 2.0s" },
-        { "label": { "en": "First-Load Weight", "fr": "Poids initial" }, "value": "<= 500 KB" },
-        { "label": { "en": "Locales", "fr": "Langues" }, "value": "EN / FR" }
+        {
+          "label": {
+            "en": "LCP Target",
+            "fr": "Cible LCP"
+          },
+          "value": "<= 2.0s"
+        },
+        {
+          "label": {
+            "en": "First-Load Weight",
+            "fr": "Poids initial"
+          },
+          "value": "<= 500 KB"
+        },
+        {
+          "label": {
+            "en": "Locales",
+            "fr": "Langues"
+          },
+          "value": "EN / FR"
+        }
       ],
       "tags": ["architecture", "astro", "typescript"]
     },
@@ -282,17 +323,20 @@
       "id": "proj-2",
       "slug": "fastapi-telemetry-service",
       "title": {
-        "en": "Placeholder Project — Backend & Data API",
-        "fr": "Projet Modèle — API Backend & Data"
+        "en": "Backend API Project — Add Your Real Project",
+        "fr": "Projet API Backend — Ajoutez votre vrai projet"
       },
       "summary": {
-        "en": "Replace with one of your Python/FastAPI, Django, or PHP backend projects (architecture, metrics & repo link).",
-        "fr": "À remplacer par l'un de vos projets Python/FastAPI, Django ou PHP (architecture, métriques & lien GitHub)."
+        "en": "Reserved slot for a real FastAPI/Django/PHP project. Replace with problem, stack, and measurable outcome in admin/seed.",
+        "fr": "Emplacement réservé pour un vrai projet FastAPI/Django/PHP. À remplacer avec le problème, la stack et le résultat."
       },
       "status": "published",
       "featured": true,
       "year": 2026,
-      "role": { "en": "Backend Engineer", "fr": "Ingénieur Backend" },
+      "role": {
+        "en": "Backend Engineer",
+        "fr": "Ingénieur Backend"
+      },
       "cover": {
         "src": null,
         "alt": "Placeholder screenshot for Backend API project",
@@ -306,13 +350,19 @@
       "links": [
         {
           "kind": "repo",
-          "label": { "en": "GitHub Profile", "fr": "Profil GitHub" },
+          "label": {
+            "en": "GitHub Profile",
+            "fr": "Profil GitHub"
+          },
           "url": "https://github.com/77PRINCE"
         }
       ],
       "sections": [
         {
-          "heading": { "en": "Overview", "fr": "Aperçu" },
+          "heading": {
+            "en": "Overview",
+            "fr": "Aperçu"
+          },
           "body": {
             "en": "Draft placeholder entry in seed/portfolio.json — swap with your real project write-up and screenshot.",
             "fr": "Entrée modèle dans seed/portfolio.json — remplacez par la description et la capture de votre projet réel."
@@ -326,17 +376,20 @@
       "id": "proj-3",
       "slug": "ml-data-pipeline-placeholder",
       "title": {
-        "en": "Placeholder Project — Data Science / Intelligent Systems",
-        "fr": "Projet Modèle — Data Science / Systèmes Intelligents"
+        "en": "Data / Intelligent Systems Project — Add Your Real Project",
+        "fr": "Projet Data / Systèmes Intelligents — Ajoutez votre vrai projet"
       },
       "summary": {
-        "en": "Replace with a Kaggle notebook, R/Python analytics pipeline, or mobile/React Native build.",
-        "fr": "À remplacer par un notebook Kaggle, un pipeline Python/R ou une application mobile React Native."
+        "en": "Reserved slot for a real Python/R/SQL or ML project. Replace with dataset, method, and result in admin/seed.",
+        "fr": "Emplacement réservé pour un vrai projet Python/R/SQL ou ML. À remplacer avec dataset, méthode et résultat."
       },
       "status": "published",
       "featured": true,
       "year": 2025,
-      "role": { "en": "Data & Software Developer", "fr": "Développeur Data & Logiciel" },
+      "role": {
+        "en": "Data & Software Developer",
+        "fr": "Développeur Data & Logiciel"
+      },
       "cover": {
         "src": null,
         "alt": "Placeholder cover for Data Science project",
@@ -350,7 +403,10 @@
       "links": [
         {
           "kind": "live",
-          "label": { "en": "Kaggle Profile", "fr": "Profil Kaggle" },
+          "label": {
+            "en": "Kaggle Profile",
+            "fr": "Profil Kaggle"
+          },
           "url": "https://www.kaggle.com/muketeprincewill"
         }
       ],
@@ -413,7 +469,10 @@
       },
       "link": {
         "kind": "linkedin",
-        "label": { "en": "View on LinkedIn", "fr": "Voir sur LinkedIn" },
+        "label": {
+          "en": "View on LinkedIn",
+          "fr": "Voir sur LinkedIn"
+        },
         "url": "https://www.linkedin.com/in/mukete-princewill-a514a4349"
       },
       "featured": true,
@@ -428,9 +487,15 @@
         "fr": "Emplacement Hackathon / Conférence"
       },
       "kind": "hackathon",
-      "role": { "en": "Builder / Participant", "fr": "Participant / Builder" },
+      "role": {
+        "en": "Builder / Participant",
+        "fr": "Participant / Builder"
+      },
       "startsOn": "2026-06-01",
-      "location": { "en": "Cameroon / Online", "fr": "Cameroun / En ligne" },
+      "location": {
+        "en": "Cameroon / Online",
+        "fr": "Cameroun / En ligne"
+      },
       "isOnline": true,
       "summary": {
         "en": "Placeholder for your hackathon, meetup, or speaking engagement.",
@@ -457,7 +522,10 @@
         "fr": "Emplacement Distinction / Jalon"
       },
       "achievedOn": "2026-10-01",
-      "category": { "en": "Engineering", "fr": "Ingénierie" },
+      "category": {
+        "en": "Engineering",
+        "fr": "Ingénierie"
+      },
       "description": {
         "en": "Add awards, competition placements, or open-source milestones here.",
         "fr": "Ajoutez ici vos prix, classements de compétitions ou contributions open-source."
@@ -479,7 +547,10 @@
       },
       "startOn": "2023-10",
       "endOn": null,
-      "location": { "en": "Cameroon", "fr": "Cameroun" },
+      "location": {
+        "en": "Cameroon",
+        "fr": "Cameroun"
+      },
       "summary": {
         "en": "Focus on software engineering, algorithms, databases, distributed backends, and intelligent systems.",
         "fr": "Spécialisation en génie logiciel, algorithmique, bases de données, backends distribués et systèmes intelligents."
@@ -502,7 +573,10 @@
       },
       "startOn": "2025-01",
       "endOn": null,
-      "location": { "en": "Remote", "fr": "À distance" },
+      "location": {
+        "en": "Remote",
+        "fr": "À distance"
+      },
       "summary": {
         "en": "Producing engineering tutorials, project walkthroughs, and reproducible full-stack templates.",
         "fr": "Création de tutoriels d'ingénierie, présentations de projets et modèles full-stack reproductibles."
@@ -554,16 +628,25 @@
             ]
           },
           "props": {
-            "eyebrow": { "en": "TECH WITH PRINCEWILL", "fr": "TECH WITH PRINCEWILL" },
+            "eyebrow": {
+              "en": "TECH WITH PRINCEWILL",
+              "fr": "TECH WITH PRINCEWILL"
+            },
             "ctas": [
               {
                 "kind": "live",
-                "label": { "en": "Explore Projects", "fr": "Voir les projets" },
+                "label": {
+                  "en": "Explore Projects",
+                  "fr": "Voir les projets"
+                },
                 "url": "#projects"
               },
               {
                 "kind": "video",
-                "label": { "en": "Watch on YouTube", "fr": "Chaîne YouTube" },
+                "label": {
+                  "en": "Watch on YouTube",
+                  "fr": "Chaîne YouTube"
+                },
                 "url": "https://youtube.com/@techwithprincewill"
               }
             ],
@@ -583,8 +666,14 @@
             "layers": []
           },
           "props": {
-            "eyebrow": { "en": "01 / SELECTED WORK", "fr": "01 / PROJETS SÉLECTIONNÉS" },
-            "heading": { "en": "Featured Projects", "fr": "Projets à la une" },
+            "eyebrow": {
+              "en": "01 / SELECTED WORK",
+              "fr": "01 / PROJETS SÉLECTIONNÉS"
+            },
+            "heading": {
+              "en": "Featured Projects",
+              "fr": "Projets à la une"
+            },
             "collection": "projects",
             "source": "featured",
             "limit": 3,
@@ -603,7 +692,10 @@
             "layers": []
           },
           "props": {
-            "eyebrow": { "en": "02 / CREATOR & TEACHING", "fr": "02 / CRÉATION & PARTAGE" },
+            "eyebrow": {
+              "en": "02 / CREATOR & TEACHING",
+              "fr": "02 / CRÉATION & PARTAGE"
+            },
             "heading": {
               "en": "Latest from Tech with Princewill",
               "fr": "À la une sur Tech with Princewill"
@@ -622,7 +714,10 @@
             "layers": []
           },
           "props": {
-            "eyebrow": { "en": "03 / CAPABILITIES", "fr": "03 / COMPÉTENCES" },
+            "eyebrow": {
+              "en": "03 / CAPABILITIES",
+              "fr": "03 / COMPÉTENCES"
+            },
             "heading": {
               "en": "Languages, Frameworks & Cloud",
               "fr": "Langages, Frameworks & Cloud"
@@ -642,8 +737,14 @@
             "layers": []
           },
           "props": {
-            "eyebrow": { "en": "04 / CREDENTIALS", "fr": "04 / CERTIFICATIONS" },
-            "heading": { "en": "Certifications", "fr": "Certifications" },
+            "eyebrow": {
+              "en": "04 / CREDENTIALS",
+              "fr": "04 / CERTIFICATIONS"
+            },
+            "heading": {
+              "en": "Certifications",
+              "fr": "Certifications"
+            },
             "collection": "certificates",
             "source": "featured",
             "limit": 3,
@@ -663,8 +764,14 @@
             "layers": []
           },
           "props": {
-            "eyebrow": { "en": "05 / PATH", "fr": "05 / PARCOURS" },
-            "heading": { "en": "Experience & Education", "fr": "Expérience & Formation" },
+            "eyebrow": {
+              "en": "05 / PATH",
+              "fr": "05 / PARCOURS"
+            },
+            "heading": {
+              "en": "Experience & Education",
+              "fr": "Expérience & Formation"
+            },
             "include": ["experience", "education"],
             "limit": 6
           }
@@ -681,8 +788,14 @@
             "layers": []
           },
           "props": {
-            "eyebrow": { "en": "06 / COMMUNITY", "fr": "06 / COMMUNAUTÉ" },
-            "heading": { "en": "Events & Highlights", "fr": "Événements & Temps forts" },
+            "eyebrow": {
+              "en": "06 / COMMUNITY",
+              "fr": "06 / COMMUNAUTÉ"
+            },
+            "heading": {
+              "en": "Events & Highlights",
+              "fr": "Événements & Temps forts"
+            },
             "collection": "events",
             "source": "latest",
             "limit": 3,
@@ -702,7 +815,10 @@
             "layers": []
           },
           "props": {
-            "eyebrow": { "en": "07 / LET'S BUILD", "fr": "07 / COLLABORONS" },
+            "eyebrow": {
+              "en": "07 / LET'S BUILD",
+              "fr": "07 / COLLABORONS"
+            },
             "heading": {
               "en": "Looking for an engineer or technical intern?",
               "fr": "À la recherche d'un stagiaire ou ingénieur ?"
@@ -713,12 +829,18 @@
             },
             "primaryCta": {
               "kind": "email",
-              "label": { "en": "Contact Me", "fr": "Me contacter" },
+              "label": {
+                "en": "Contact Me",
+                "fr": "Me contacter"
+              },
               "url": "mailto:cr7yome@gmail.com"
             },
             "secondaryCta": {
               "kind": "whatsapp",
-              "label": { "en": "Message on WhatsApp", "fr": "Écrire sur WhatsApp" },
+              "label": {
+                "en": "Message on WhatsApp",
+                "fr": "Écrire sur WhatsApp"
+              },
               "url": "https://wa.me/237670858875"
             }
           }

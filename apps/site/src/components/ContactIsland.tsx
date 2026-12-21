@@ -49,10 +49,11 @@ export function ContactIsland({
   };
 
   const onWhatsapp = () => {
-    const digits = whatsappNumber.replace(/[^0-9]/g, "");
+    const raw = whatsappNumber.replace(/[^0-9]/g, "");
+    const digits = raw.startsWith("237") ? raw : `237${raw}`;
     const text = `${subject.trim() ? `[${subject.trim()}] ` : ""}${buildBody()}`;
     window.open(
-      `https://wa.me/237${digits}?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${digits}?text=${encodeURIComponent(text)}`,
       "_blank",
       "noopener,noreferrer",
     );

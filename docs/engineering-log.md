@@ -66,3 +66,33 @@ Every change made during development is logged here, classified by **Severity** 
 
 - **Changed:** Switched unveil overlay to a 2s thin-bar fill (no percentage) on every app load/reload with 220ms exit in `apps/site/src/layouts/BaseLayout.astro`; removed sessionStorage first-visit gate. Updated brand motion specs to match.
 - **Why:** Personal request for a consistent branded 2s loading feel while keeping existing Editorial Engineering pattern (no numeric counter).
+
+### `[MAJOR]` `[seed]` Add WhatsApp contact channel (admin-editable seed)
+
+- **Changed:** Added WhatsApp social/contact entry (`https://wa.me/237670858875`, +237 670 858 875) in `seed/portfolio.json`; kept profile WhatsApp/resume fields as data-driven slots.
+- **Why:** Support contact-form + WhatsApp requirement while keeping content dynamic for future admin edits.
+
+### `[MAJOR]` `[docs]` Add ADR-001..ADR-014 baseline
+
+- **Changed:** Created `docs/adr/ADR-001` through `ADR-014` covering stack, boundaries, snapshot publish, Astro static site, admin/API choices, Aurora/Cognito, media, CDK/OIDC, observability, and AWS-first delivery.
+- **Why:** Establish P0 decision record required by design/engineering standards before further implementation.
+
+### `[MAJOR]` `[config]` Add CI verify workflow
+
+- **Changed:** Added `.github/workflows/ci.yml` to run `pnpm verify` on push/PR (Node 24, pnpm, frozen lockfile).
+- **Why:** Enforce P0 quality gates in CI (format/lint/typecheck/test/contrast/build).
+
+### `[MAJOR]` `[infra]` Add AWS CDK P0 skeleton (no deploy)
+
+- **Changed:** Added `infra/` CDK TS skeleton (`FolioSite-<stage>` S3+CloudFront OAC, `FolioCiOidc` GitHub OIDC role) and infra README; no AWS resources created.
+- **Why:** Start P0 walking-skeleton infrastructure with least-privilege/OIDC/no-public-bucket defaults; deploy requires explicit approval.
+
+### `[MAJOR]` `[infra]` Add staging deploy workflow skeleton (OIDC)
+
+- **Changed:** Added `.github/workflows/deploy-site-staging.yml` (manual dispatch, OIDC role assumption, `cdk diff`/deploy staging steps guarded).
+- **Why:** Prepare real staging pipeline without long-lived AWS keys; production remains pipeline-gated.
+
+### `[MAJOR]` `[docs]` Add P0-P3 runbooks
+
+- **Changed:** Added runbooks for publish failure, rollback, DB resume issues, GitHub token rotation, restore, rebuild from scratch, and admin session/MFA revocation.
+- **Why:** Meet operational readiness baseline from infrastructure design.

@@ -45,6 +45,23 @@ const snapshot = getSnapshot();
         publicEmail={snapshot.profile.publicEmail}
         whatsappNumber={snapshot.profile.whatsappNumber}
       />
+
+      <div class="folio-card" style="gap:10px;">
+        <div class="t-eyebrow">{locale === "fr" ? "CANAL DIRECT" : "DIRECT CHANNELS"}</div>
+        <p class="t-body" style="margin:0;">
+          Email: <a href={`mailto:${snapshot.profile.publicEmail}`} style="color:var(--c-primary);"
+            >{snapshot.profile.publicEmail}</a
+          >
+        </p>
+        <p class="t-body" style="margin:0;">
+          WhatsApp: <a
+            href={`https://wa.me/237${snapshot.profile.whatsappNumber.replace(/[^0-9]/g, "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color:var(--c-primary);">+237 {snapshot.profile.whatsappNumber}</a
+          >
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>

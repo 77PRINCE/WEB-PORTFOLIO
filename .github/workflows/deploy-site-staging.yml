@@ -1,0 +1,40 @@
+name: deploy-site-staging
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: eu-north-1
+  STAGE: staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Deploy site infra (CDK, staging)
+        working-directory: infra
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec cdk diff -c stage=${STAGE} || true
+          pnpm exec cdk deploy FolioSite-${STAGE} -c stage=${STAGE} --require-approval never
+      - name: Sync built site to S3 (requires bucket output)
+        run: |
+          echo "P0 skeleton: wire bucket/distribution outputs after first approved deploy."

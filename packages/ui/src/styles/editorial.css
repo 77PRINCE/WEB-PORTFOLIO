@@ -475,6 +475,23 @@ a {
   padding-top: 8px;
 }
 
+.folio-hero__portrait {
+  max-width: 420px;
+  justify-self: end;
+  width: 100%;
+}
+
+.folio-hero__portrait .folio-media-frame {
+  min-height: 420px;
+}
+
+@media (max-width: 959px) {
+  .folio-hero__portrait {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}
+
 .folio-social-chip {
   display: inline-flex;
   align-items: center;
